@@ -1,0 +1,12 @@
+{
+  "name": "channel-anything",
+  "description": "Skills for reading and growing a YouTube, TikTok or Facebook channel.",
+  "owner": { "name": "channel-anything contributors" },
+  "plugins": [
+    {
+      "name": "channel-anything",
+      "source": "./",
+      "description": "Dashboard links, CSV reports, trend research and next-video planning for YouTube, TikTok and Facebook channels."
+    }
+  ]
+}

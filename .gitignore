@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+# your own numbers: keep them out of git
+/data/
+/history.csv
+/report.md
+/dashboard.html
+*.xlsx
+/evals/results/

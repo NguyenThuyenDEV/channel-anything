@@ -1,0 +1,10 @@
+{
+  "name": "channel-anything",
+  "version": "0.1.0",
+  "description": "Read YouTube, TikTok and Facebook channel analytics, find trends that fit the niche, and plan the next videos from your own numbers.",
+  "author": { "name": "channel-anything contributors" },
+  "license": "MIT",
+  "homepage": "https://github.com/NguyenThuyenDEV/channel-anything",
+  "repository": "https://github.com/NguyenThuyenDEV/channel-anything",
+  "keywords": ["youtube", "tiktok", "facebook", "analytics", "trends", "creator", "shorts"]
+}

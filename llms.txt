@@ -1,0 +1,29 @@
+# channel-anything
+
+> Four agent skills (Agent Skills format, MIT) for a YouTube, TikTok or Facebook channel: which dashboard page to open, what the analytics mean, what is trending in the niche, and what video to make next. Read-only. Python standard library.
+
+## Skills
+
+- [channel-dashboards](skills/channel-dashboards/SKILL.md): URLs and click paths for YouTube Studio, Meta Business Suite, Facebook professional dashboard and TikTok Studio
+- [channel-report](skills/channel-report/SKILL.md): CSV export to report and HTML dashboard, daily review, diagnosis
+- [channel-trends](skills/channel-trends/SKILL.md): trending searches and topics per platform, Google Trends reader, outlier videos in a niche
+- [channel-next-video](skills/channel-next-video/SKILL.md): topics, hooks, packaging, experiments
+
+## Dashboards by platform
+
+- [YouTube dashboard](skills/channel-dashboards/references/youtube.md)
+- [Facebook dashboard](skills/channel-dashboards/references/facebook.md)
+- [TikTok dashboard](skills/channel-dashboards/references/tiktok.md)
+
+## Reference
+
+- [Dashboard links as JSON](skills/channel-dashboards/assets/dashboards.json): platform, question, URL pattern, fallback path, date last opened
+- [Metrics](skills/channel-report/references/metrics.md): stayed to watch, engaged views, average percentage viewed, CTR, 3-second views
+- [Traps](skills/channel-report/references/traps.md): common misreadings
+- [Reference numbers](skills/channel-report/references/benchmarks.md): medians from three small channels, with sample sizes
+- [What the data supports](skills/channel-next-video/references/what-our-data-supports.md): supported, weak and untested findings
+- [Monetization](skills/channel-report/references/monetization.md): Partner Program thresholds with official links
+
+## Optional
+
+- [Sample report](examples/sample-report.md): output from invented data
