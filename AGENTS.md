@@ -19,3 +19,7 @@ Working on the repository:
 - Sample data stays invented. Never commit a real export, channel id or Page id.
 - After changing a `description`, try the prompts in `evals/` with an agent that has not seen the repository, and update `evals/RESULTS.md`.
 - Read only. Do not add code that signs in, posts or drives a browser session.
+- A new kind of export gets an invented file in `tests/exports` and an expected result in `tests/test_exports.py`.
+- `python tools/version.py check` must pass: one version number in every file, with a `CHANGELOG.md` entry. Release steps are in `CONTRIBUTING.md`; a published tag never moves.
+- `python tools/check_links.py` asks every link whether it still answers. A sign-in page counts as alive.
+- Pick work from `ROADMAP.md`.

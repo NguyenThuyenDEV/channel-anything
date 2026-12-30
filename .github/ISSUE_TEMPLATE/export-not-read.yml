@@ -1,0 +1,14 @@
+name: My export is not read correctly
+description: A column is ignored or a number is wrong / Không đọc được cột hoặc đọc sai số
+labels: [export-format]
+body:
+  - type: markdown
+    attributes: { value: "Send the **header row only**. Never your numbers, titles or ids. / Chỉ gửi **dòng tiêu đề cột**, đừng gửi số liệu." }
+  - type: textarea
+    attributes: { label: Header row, render: text }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Platform and interface language, placeholder: "TikTok, Vietnamese" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What the report said, description: "The lines under 'Data notes', or the error" }

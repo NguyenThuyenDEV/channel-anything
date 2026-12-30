@@ -1,0 +1,12 @@
+name: A dashboard link is broken
+description: A page moved, was renamed, or shows an error / Link hỏng hoặc trang đổi chỗ
+labels: [dashboard-link]
+body:
+  - type: input
+    attributes: { label: Which link, description: "The key in dashboards.json, or the address without your own ids", placeholder: "youtube / video-engagement" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What you see now, description: "Error text, or the click path that works today. Please hide channel names and ids in screenshots." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Date and interface language, placeholder: "2026-12-30, Vietnamese" }

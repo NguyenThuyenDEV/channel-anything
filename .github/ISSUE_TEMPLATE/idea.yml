@@ -1,0 +1,9 @@
+name: Idea or finding
+description: Something the skills should answer, or a finding that held or failed on your channel
+labels: [idea]
+body:
+  - type: textarea
+    attributes: { label: The question you wanted answered }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "For a finding: number of videos, metric, country" }
