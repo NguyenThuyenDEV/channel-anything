@@ -4,15 +4,19 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
-sys.path[:0] = [str(SKILLS / s / "scripts") for s in ("channel-report", "channel-dashboards", "channel-trends")]
+sys.path[:0] = [str(SKILLS / s / "scripts") for s in ("channel-report", "channel-dashboards", "channel-trends")] + [str(ROOT / "tools")]
+import check_links  # noqa: E402
 import links  # noqa: E402
+import package  # noqa: E402
 import report  # noqa: E402
 import trends  # noqa: E402
+import version  # noqa: E402
 
 AS_OF = datetime(2026, 12, 29, 21, 0)
 
@@ -174,6 +178,32 @@ class Trends(unittest.TestCase):
 
     def test_titles_are_cleaned(self):
         self.assertEqual(trends.tidy("a\n\x1b[31m b\u202e"), "a [31m b")
+
+
+class Repository(unittest.TestCase):
+    def test_version_is_the_same_everywhere_and_in_the_changelog(self):
+        number, problems = version.problems()
+        self.assertEqual(problems, [])
+        self.assertTrue(version.problems("v0.0.1")[1])
+        self.assertNotIn("## [", version.notes(number))
+
+    def test_release_zip_has_every_skill_with_its_licence(self):
+        with zipfile.ZipFile(package.build(Path(tempfile.mkdtemp()))) as z:
+            names = z.namelist()
+        for skill in SKILLS.glob("*/SKILL.md"):
+            self.assertIn(f"{skill.parent.name}/SKILL.md", names)
+            self.assertIn(f"{skill.parent.name}/LICENSE", names)
+        self.assertFalse([n for n in names if "__pycache__" in n])
+
+    def test_link_check_tells_dead_from_signed_out(self):
+        got = {s: check_links.verdict(s) for s in (200, 302, 403, 404, 410, 429, 503)}
+        self.assertEqual(got, {200: "ok", 302: "ok", 403: "unsure", 404: "dead", 410: "dead", 429: "unsure", 503: "unsure"})
+        self.assertFalse([u for u in check_links.collect() if "{" in u])
+
+    def test_links_between_documents_exist(self):
+        for doc in ROOT.glob("*.md"):
+            for target in re.findall(r"\]\((?!https?:|#)([^)#]+)", doc.read_text(encoding="utf-8")):
+                self.assertTrue((ROOT / target).exists(), f"{doc.name}: {target}")
 
 
 class SkillFormat(unittest.TestCase):

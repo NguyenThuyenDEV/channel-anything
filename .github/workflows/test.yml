@@ -1,5 +1,9 @@
 name: test
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -7,13 +11,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # ubuntu-24.04 still offers Python 3.9, the oldest version we support
-        os: [ubuntu-24.04, windows-latest]
+        # 3.9 is the oldest version we support; ubuntu-24.04 still offers it
+        os: [ubuntu-24.04, windows-latest, macos-latest]
         python: ["3.9", "3.13"]
+        exclude:
+          - { os: macos-latest, python: "3.9" }
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
+      - run: python tools/version.py check
       - run: python -m unittest discover -s tests

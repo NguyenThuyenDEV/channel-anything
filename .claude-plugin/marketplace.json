@@ -1,7 +1,11 @@
 {
   "name": "channel-anything",
-  "description": "Skills for reading and growing a YouTube, TikTok or Facebook channel.",
-  "owner": { "name": "channel-anything contributors" },
+  "owner": {
+    "name": "channel-anything contributors"
+  },
+  "metadata": {
+    "description": "Skills for reading and growing a YouTube, TikTok or Facebook channel."
+  },
   "plugins": [
     {
       "name": "channel-anything",

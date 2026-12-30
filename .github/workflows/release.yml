@@ -1,0 +1,29 @@
+name: release
+# Push a tag such as v1.2.3. The tests run again before anything is published.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # only here: to create the release
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python tools/version.py check "$TAG"
+      - run: python tools/package.py
+      - run: python tools/version.py notes "$TAG" > dist/notes.md
+      - run: gh release create "$TAG" dist/*.zip --verify-tag --title "$TAG" --notes-file dist/notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
