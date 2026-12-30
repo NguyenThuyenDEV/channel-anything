@@ -30,6 +30,10 @@ def get(url):
     try:
         with urllib.request.urlopen(url, timeout=20) as r:
             return r.read(3_000_000)
+    except urllib.error.HTTPError as e:
+        hint = {404: "nothing public there. Check the id; new or empty channels have no feed",
+                400: "Google does not know this country code"}.get(e.code, "try again later")
+        raise RuntimeError(f"{url}: HTTP {e.code}, {hint}") from None
     except (urllib.error.URLError, TimeoutError) as e:
         raise RuntimeError(f"{url}: {e}") from None
 

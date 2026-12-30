@@ -4,7 +4,7 @@ description: Finds the right analytics page for a YouTube, Facebook or TikTok ch
 license: MIT
 compatibility: Python 3.9+ for the optional link script. The person signs in to the platforms themselves.
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Channel dashboards
@@ -25,12 +25,14 @@ Send the person to the exact page that answers their question, then help them re
 |---|---|---|---|
 | How is the channel doing? | `overview` | `dashboard`, `insights` | `overview` |
 | How did one video do? | `video-overview` | `video-overview` | `video-overview` |
-| What happened in the last hours? | realtime card on `overview` | not hourly; compare two readings | compare two readings |
+| What happened in the last hours? | realtime card on `overview` | not hourly, see below | not hourly, see below |
 | Where do people leave? | `video-engagement` | `video-overview` | `video-overview` |
 | Where do viewers come from? | `video-reach` | `video-overview` | `overview`, `video-overview` |
 | Who watches? | `audience` | `audience` | `audience` |
 | What do people search for? | `research` | not available | search terms on `overview` |
 | How far from getting paid? | `monetization` | `monetization` | `monetization` |
+
+Where a platform has no hourly view, read the video's total twice and divide: (second total - first total) / hours between. Leave at least 6 hours, because the counters lag by several hours. The `channel-report` skill does this with `--history`.
 
 Print the links with ids filled in:
 

@@ -16,6 +16,11 @@ Videos younger than 48 h are not judged. Groups under 3 videos are anecdotes. Ev
 - 2 video(s) stayed under 100 views. Too few people saw them to judge the content. Check the gap between posts and whether the video is restricted.
 - 2 video(s) are under 48 hours old. The first can be judged in 16 hours.
 
+**Newest against the ones before**
+
+- Newest 5 judged videos: median 472 views. The 5 before them: 560 (0.8x, within the usual swing). Older videos have had longer to collect views, so a small drop is normal.
+- Percentage viewed: 38% now, 31% before.
+
 **Moving since the last reading**
 
 - Silent letters #1: +272 views since 12-28 21:00 (11.3/hour)

@@ -37,7 +37,7 @@ Match the content. Three examples fit in about half a minute **[data]**. Do not 
 | | YouTube Shorts | TikTok | Facebook Reels |
 |---|---|---|---|
 | Title or caption | Under 100 characters **[platform]**, with the words people search | First line repeats the hook and names the product or topic | Under 400 characters, first line is the question or consequence **[practice]** |
-| Hashtags | 1-3 | 3-5 | Up to 5 |
+| Hashtags | 1-3 **[untested]** | 3-5 **[untested]** | Up to 5 **[untested]**. None is known to bring reach |
 | Cover | Mostly seen on the channel page and in search | Set it while posting | Set it while posting; keep text off the edges |
 | Follow-up | Link a related video | Reply to comments, make a second part from a good one | Invite people to send it to someone it helps |
 

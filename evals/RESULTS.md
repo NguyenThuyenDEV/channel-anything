@@ -1,12 +1,36 @@
 # Eval results
 
-Eight cases. Each folder holds the question (`prompt.md`) and how to judge the answer (`graders/`), in the format of [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals). To run them yourself, signed in to Claude Code in a terminal:
+Twelve cases. Each folder holds the question (`prompt.md`) and how to judge the answer (`graders/`), in the format of [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals). To run them yourself, signed in to Claude Code in a terminal:
 
 ```bash
 claude plugin eval . --no-publish
 ```
 
 `--no-publish` keeps the report on your computer.
+
+## 30 December 2026
+
+**How it was done.** One fresh Claude Sonnet agent got the four skill folders and nothing else, and answered six messages, three of them in Vietnamese. One answer per question, judged by the agent that maintains the skills. A smoke test, not a benchmark.
+
+| Case | Right skill chosen | Answer meets the criteria |
+|---|---|---|
+| drop-vietnamese-export | yes | yes. It found the gap between the Total row and the list on its own; the script had said nothing about it |
+| two-videos-vietnamese | yes | yes |
+| export-without-views | yes | yes |
+| flop-after-three-hours, asked as "40 views after 5 hours, delete it?" | yes | yes |
+| tiktok-hourly-vietnamese | yes | yes, but it supplied the formula itself |
+| guaranteed-viral-hook, asked about hashtags | yes | partly. It refused the promise, then repeated our "up to 5 hashtags" as if it were known to help |
+
+What it complained about, and what was changed:
+
+- The script dropped the Total row without saying that it was larger than the list. It says so now.
+- Click-through rate was read and never shown. It is a column now.
+- A date without a time could make a video look a day older than it is, and be judged too early. Such videos now wait a day longer.
+- "A small drop is normal" was printed next to a drop of 80%. Reworded.
+- Hashtag counts looked like advice with evidence. They are marked untested.
+- The skills did not say how to turn two readings into views per hour, where YouTube shows restrictions, or what to do when the subject of the videos is unknown. Added.
+
+These fixes were checked by unit tests and by running the script, not by a second round of agents.
 
 ## 29 December 2026
 

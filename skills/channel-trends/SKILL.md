@@ -4,7 +4,7 @@ description: Finds what people are searching for and watching outside your chann
 license: MIT
 compatibility: Python 3.9+, standard library. The script reads public feeds from Google and YouTube and needs internet access. The person signs in to the platforms themselves.
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Channel trends

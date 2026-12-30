@@ -4,7 +4,7 @@ description: Explains what happened on a YouTube, TikTok or Facebook channel and
 license: MIT
 compatibility: Python 3.9+, standard library only. Works offline.
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Channel report
@@ -17,10 +17,10 @@ Get from numbers to one or two decisions, without inventing a story the numbers 
 2. **Run the report.**
 
    ```bash
-   python scripts/report.py export.csv --as-of 2026-12-29T21:00 --history history.csv --html dashboard.html
+   python scripts/report.py export.csv --platform youtube --as-of 2026-12-29T21:00 --history history.csv --html dashboard.html
    ```
 
-   Run it from the person's own folder with the full path to this skill's `scripts/report.py`, so `history.csv` and the dashboard are saved there. Include each video's publish date or age. `--history` saves this reading and shows views gained and views per hour since the last one. Same time every day gives the cleanest comparison.
+   Run it from the person's own folder with the full path to this skill's `scripts/report.py`, so `history.csv` and the dashboard are saved there. `--platform` is needed unless the file has a platform column. Include each video's publish date or age. `--history` saves this reading and shows views gained and views per hour since the last one. Same time every day gives the cleanest comparison.
 3. **Ask the platform's assistant** the four questions in the `channel-dashboards` skill, if one is available, and mark each claim confirmed, wrong or unchecked against the report.
 4. **Diagnose** with the table below.
 5. **Choose at most two changes** (the report lists up to three candidates) for the next videos and write down what result would prove you wrong.
@@ -31,10 +31,11 @@ Get from numbers to one or two decisions, without inventing a story the numbers 
 | What you see | Likely reading | Do next |
 |---|---|---|
 | Younger than 48 h | Unknown | Wait. Do not edit, delete or repost it |
-| Under 100 views | Hardly shown. The percentages come from a few people | Look at posting gap, restrictions, topic. Not the opening |
+| Under 100 views | Hardly shown. The percentages come from a few people | Look at posting gap, topic, and restrictions (YouTube: Studio > Content > Restrictions column). Not the opening |
 | Shown, and holds viewers worse than your median | The content loses them | Find the second where they leave; fix that frame |
 | Shown, holds viewers as well as your winners, few views | Not explained by retention | Test topic, title words or posting gap, one at a time |
 | Long video with impressions but CTR below your own median | The cover or title does not earn the click | Change one, then compare |
+| "Why did views drop?" | A list of videos shows which ones were weaker. It cannot show the day the channel fell | Read "Newest against the ones before" and the note about the Total row. For the day, ask for the daily chart: Studio > Analytics > Advanced mode, or two exports of equal length |
 | One video far above the rest | Luck or a topic | Repeat the topic twice before calling it a pattern |
 
 Compare with the channel's own median, for the same platform and similar length. Outside averages mislead small channels.
